@@ -63,7 +63,7 @@ web_tools_site/
 | --- | --- | --- |
 | 사이트 도메인 | `https://bannieyd-star.github.io/toolnest` (적용 완료) | 모든 HTML의 canonical, og:url, JSON-LD, `sitemap.xml`, `robots.txt` |
 | 문의 이메일 | `bannie.yd@gmail.com` | `contact.html`, `privacy.html`, `en/contact.html`, `en/privacy.html` |
-| 애드센스 게시자 ID | `ca-pub-XXXXXXXXXXXXXXXX` | 모든 HTML `<head>`의 주석 처리된 AdSense 스크립트 |
+| 애드센스 게시자 ID | `ca-pub-1960206630159453` (적용 완료) | 모든 HTML `<head>`의 AdSense 스크립트와 `ads.txt` |
 | 사이트 이름 | Toolnest | 원하면 전역 검색 바꾸기 |
 
 도메인 일괄 치환 예시:
@@ -74,14 +74,14 @@ grep -rl "bannieyd-star.github.io/toolnest" web_tools_site | xargs sed -i 's#htt
 
 ## Google AdSense 코드 넣는 방법
 
-1. 모든 HTML `<head>`에 아래처럼 주석 처리된 스크립트가 있습니다.
+1. 모든 HTML `<head>`에 실제 게시자 ID로 활성화된 아래 스크립트가 들어 있습니다.
 
 ```html
-<!-- Google AdSense 승인 스크립트 자리: 승인 후 아래 주석을 해제하고 ca-pub-XXXXXXXXXXXXXXXX 를 실제 게시자 ID로 바꾸세요 -->
-<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+<meta name="google-adsense-account" content="ca-pub-1960206630159453">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1960206630159453" crossorigin="anonymous"></script>
 ```
 
-2. 주석을 풀고 `ca-pub-XXXXXXXXXXXXXXXX`를 실제 게시자 ID로 바꿉니다.
+2. 사이트 루트의 `ads.txt`에 `google.com, pub-1960206630159453, DIRECT, f08c47fec0942fa0` 줄이 들어 있습니다.
 3. 광고를 넣을 자리에는 아래 형태의 슬롯이 결과 영역 상단과 하단, 허브 하단에 있습니다.
 
 ```html
@@ -109,8 +109,9 @@ python3 -m http.server 8000
 프로젝트 상위 `scratch/web_tools_tests/` 폴더에 자동 검증 스크립트가 있습니다.
 
 - `check_static.py`: 금지 문자, 메타 태그, 광고 슬롯, 본문 1,000자 이상, 내부 링크, 사이트맵 검사
-- `test_site.py`: Playwright로 25개 페이지 로드, 16개 도구 계산 로직, 검색과 필터, 테마, 모바일 레이아웃을
-  334개 항목으로 검증 (로컬 서버 자동 기동)
+- `test_site.py`: Playwright로 27개 페이지 로드, 18개 도구 계산 로직, 검색과 필터, 테마, 모바일 레이아웃을
+  346개 항목으로 검증 (로컬 서버 자동 기동)
+- `test_new_tools.py`: 블로그 금지어 검사기, 키워드 밀도 체크기, AdSense ID 반영, ads.txt를 141개 항목으로 검증
 - `shot_site.py`와 `compose_preview.py`: 데스크톱과 모바일 스크린샷 촬영, `downloads/web_tools_preview.png` 합성
 
 ## 참고
