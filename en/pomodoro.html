@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pomodoro Focus Timer &amp; Study Tracker | Toolnest</title>
+  <meta name="description" content="Free Pomodoro timer with 25/5 focus and break cycles, sound alerts, browser notifications and a study tracker that logs your focus sessions right in your browser.">
+  <link rel="canonical" href="https://bannieyd-star.github.io/toolnest/en/pomodoro.html">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#4f46e5">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pomodoro Focus Timer &amp; Study Tracker | Toolnest">
+  <meta property="og:description" content="A clean 25/5 Pomodoro timer with alerts and a local study log.">
+  <meta property="og:url" content="https://bannieyd-star.github.io/toolnest/en/pomodoro.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("toolnest:theme");
+        if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <!-- Google AdSense verification script slot: after approval, uncomment the tag below and replace ca-pub-XXXXXXXXXXXXXXXX with your publisher ID -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Pomodoro Focus Timer & Study Tracker",
+    "url": "https://bannieyd-star.github.io/toolnest/en/pomodoro.html",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "en",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free Pomodoro timer with sound alerts, notifications and a local study session tracker"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the Pomodoro Technique?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The Pomodoro Technique is a time management method developed by Francesco Cirillo in the late 1980s. You work in focused intervals of about 25 minutes, take a short 5 minute break, and after four intervals take a longer break of 15 to 30 minutes. The fixed rhythm makes starting easier and protects concentration." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I change the timer lengths?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Open the timer settings below the timer to adjust the focus length, short break, long break and how many focus sessions come before a long break. Many people prefer 45 minute focus blocks with 10 minute breaks for deep work, while students may prefer 25 minute blocks." }
+      },
+      {
+        "@type": "Question",
+        "name": "Where are my study sessions saved?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Completed focus sessions are saved in your browser's local storage on this device. Nothing is sent to a server. Clearing your browser's site data or using the Clear history button removes the log permanently, and the log does not sync between devices or browsers." }
+      },
+      {
+        "@type": "Question",
+        "name": "Why did my timer stop or run slowly in the background?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Mobile browsers may pause JavaScript timers when a tab is hidden or the screen is off. This timer recalculates remaining time from the real clock, so it catches up when you return. For reliable alerts on a phone, keep the screen on or allow notifications and check the timer when you come back." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the timer work offline?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes, once the page has loaded it needs no network connection. All scripts, styles and sounds are generated locally in your browser, and the sound alert uses the Web Audio API rather than a downloaded audio file." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Toolnest home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
+        </span>
+        <span class="brand-name">Tool<span>nest</span></span>
+      </a>
+      <nav class="site-nav" data-nav aria-label="Main menu">
+        <a href="index.html#tools">Tools</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <a class="lang-btn" href="../index.html" hreflang="ko" lang="ko" aria-label="한국어로 전환">한국어</a>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <nav class="breadcrumb" aria-label="breadcrumb">
+      <a href="index.html">Home</a>
+      <span aria-hidden="true">›</span>
+      <a href="index.html#tools">Tools</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">Pomodoro Timer</span>
+    </nav>
+
+    <header class="page-head">
+      <span class="page-icon" aria-hidden="true">⏱️</span>
+      <div>
+        <h1>Pomodoro Focus Timer &amp; Study Tracker</h1>
+        <p class="page-lead">A clean focus timer with 25 minute work blocks, short and long breaks, sound alerts, optional browser notifications and a study log saved on your device.</p>
+      </div>
+    </header>
+
+    <section class="tool-shell" aria-label="Pomodoro timer">
+      <div class="tool-grid">
+        <div class="tool-panel">
+          <div class="tool-panel-title">Focus timer</div>
+          <div class="seg" role="group" aria-label="Timer mode" style="width:100%;justify-content:center;">
+            <button type="button" class="active" data-mode="focus" aria-pressed="true">Focus</button>
+            <button type="button" data-mode="short" aria-pressed="false">Short break</button>
+            <button type="button" data-mode="long" aria-pressed="false">Long break</button>
+          </div>
+
+          <div class="timer-wrap">
+            <div class="timer-ring" id="timerRing">
+              <svg viewBox="0 0 220 220" aria-hidden="true">
+                <circle class="ring-bg" cx="110" cy="110" r="96"></circle>
+                <circle class="ring-fg" id="ringFg" cx="110" cy="110" r="96" stroke-dasharray="603.19" stroke-dashoffset="0"></circle>
+              </svg>
+              <div class="timer-time" role="timer" aria-live="off">
+                <strong id="timeDisplay">25:00</strong>
+                <span id="modeLabel">Focus</span>
+              </div>
+            </div>
+
+            <div class="timer-cycles" aria-label="Sessions before long break">
+              <span>Cycle</span>
+              <span id="cycleDots" style="display:inline-flex;gap:6px;"></span>
+            </div>
+
+            <div class="timer-controls">
+              <button class="btn btn-primary" type="button" id="startBtn">Start</button>
+              <button class="btn btn-ghost" type="button" id="resetBtn">Reset</button>
+              <button class="btn btn-ghost" type="button" id="skipBtn">Skip</button>
+            </div>
+
+            <div class="field" style="width:100%;margin-top:4px;">
+              <label for="taskInput">What are you working on?</label>
+              <input type="text" id="taskInput" maxlength="60" placeholder="e.g. Read chapter 3, write report" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:14px;">
+            <span class="field-label">Timer settings (minutes)</span>
+            <div class="field-row-3">
+              <div class="field">
+                <label for="settingsFocus" style="font-size:.78rem;">Focus</label>
+                <input type="number" id="settingsFocus" value="25" min="1" max="120" step="1">
+              </div>
+              <div class="field">
+                <label for="settingsShort" style="font-size:.78rem;">Short break</label>
+                <input type="number" id="settingsShort" value="5" min="1" max="60" step="1">
+              </div>
+              <div class="field">
+                <label for="settingsLong" style="font-size:.78rem;">Long break</label>
+                <input type="number" id="settingsLong" value="15" min="1" max="90" step="1">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="settingsInterval" style="font-size:.78rem;">Sessions before long break</label>
+                <input type="number" id="settingsInterval" value="4" min="2" max="8" step="1">
+              </div>
+              <div class="field">
+                <label for="soundToggle" style="display:flex;align-items:center;gap:8px;margin-top:28px;cursor:pointer;">
+                  <input type="checkbox" id="soundToggle" checked style="width:18px;height:18px;"> Sound alert
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-ghost btn-sm" type="button" id="notificationBtn">Enable notifications</button>
+          </div>
+        </div>
+
+        <div class="tool-results">
+          <div class="ad-slot">
+            <div class="ad-slot-inner">
+              Advertisement
+              <span class="ad-slot-sub">AdSense slot placeholder</span>
+              <!-- AdSense Slot -->
+            </div>
+          </div>
+
+          <div class="result-hero" aria-live="polite">
+            <div class="result-label">Focused today</div>
+            <div class="result-value" id="todayFocus">0 min</div>
+            <div class="result-sub" id="todaySub">0 focus sessions completed today</div>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-label">Sessions today</div>
+              <div class="stat-value" id="todaySessions">0</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Total focus time</div>
+              <div class="stat-value" id="totalFocus">0 min</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Total sessions</div>
+              <div class="stat-value" id="totalSessions">0</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Longest session</div>
+              <div class="stat-value" id="longestSession">-</div>
+            </div>
+          </div>
+
+          <div class="tool-panel">
+            <div class="panel-head" style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+              <div class="tool-panel-title" style="margin:0;">Study log</div>
+              <button class="btn btn-ghost btn-sm" type="button" id="clearHistoryBtn">Clear history</button>
+            </div>
+            <ul class="session-list" id="sessionList"></ul>
+            <p class="field-hint" id="emptyLog">No sessions yet. Press Start, focus until the timer ends and your session will appear here.</p>
+          </div>
+
+          <div class="callout">Your study log is stored only in this browser on this device. Nothing is uploaded, and clearing site data removes it.</div>
+
+          <div class="ad-slot">
+            <div class="ad-slot-inner">
+              Advertisement
+              <span class="ad-slot-sub">AdSense slot placeholder</span>
+              <!-- AdSense Slot -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <article class="article">
+      <p class="article-lead">Staying focused is easier when the work has a clear beginning and end. The Pomodoro Technique turns big tasks into short, committed blocks of concentration separated by real breaks. This page gives you a ready-to-use timer, gentle sound and notification alerts, and a simple log that shows how much focused time you have actually completed.</p>
+
+      <h2>How to use the Pomodoro timer</h2>
+      <ol class="steps">
+        <li><strong>Decide what you will work on.</strong> Type a short task name in “What are you working on?” so your completed sessions are easy to recognise later.</li>
+        <li><strong>Press Start.</strong> The focus timer begins counting down from 25 minutes. The circular ring shrinks as time passes, and the tab title shows the remaining time so you can glance at another tab.</li>
+        <li><strong>Work until the alert sounds.</strong> When the focus block finishes, a short chime plays and a notification appears if you allowed them. The completed session is added to your study log with its task name and length.</li>
+        <li><strong>Take the break.</strong> The timer switches to a 5 minute short break automatically. Stand up, stretch, look away from the screen and resist checking messages.</li>
+        <li><strong>Repeat until the long break.</strong> After four focus sessions, the timer offers a longer 15 minute break. The cycle dots show how many focus blocks you have finished in the current set.</li>
+        <li><strong>Adjust the settings if needed.</strong> Change focus length, break length, the number of sessions before a long break, or turn the sound alert on and off. Your preferences and log are saved in your browser.</li>
+      </ol>
+
+      <h2>The Pomodoro Technique in brief</h2>
+      <p>The method was developed by Francesco Cirillo in the late 1980s while he was a university student, using a tomato shaped kitchen timer; “pomodoro” is Italian for tomato. Its power comes from three simple rules:</p>
+      <ul>
+        <li><strong>One task per block.</strong> A focus session is dedicated to a single defined activity. If an unrelated thought pops up, write it on paper and return to the task.</li>
+        <li><strong>Timeboxes are fixed.</strong> When the timer rings, the block is over even if you are not finished. The next block is always available, which lowers the pressure to keep going endlessly.</li>
+        <li><strong>Breaks are mandatory.</strong> Short breaks reduce mental fatigue and help consolidate what you learned. Skipping them undermines the method.</li>
+      </ul>
+      <p>If a task needs more than a few blocks, break it into smaller pieces such as “outline introduction”, “draft methods section” or “review ten vocabulary cards”. Smaller goals make it easier to start and give you a clearer sense of progress.</p>
+
+      <h2>Choosing focus and break lengths</h2>
+      <p>The classic 25 and 5 minute rhythm works well for students, writing, email and chores. For deep analytical work, many people prefer 45 to 50 minute focus blocks with 10 minute breaks, because reaching a flow state takes 15 to 20 minutes. The best way to choose is to try one standard for a week and notice when your attention starts to drift. The timer settings let you save whatever fits your own rhythm; the long break interval can also be changed from the default of four sessions to between two and eight.</p>
+
+      <h2>Understanding the study tracker</h2>
+      <p>Each time a focus block reaches zero, the session is recorded with its finish time, task name and duration. The top cards show today's focus minutes and session count, total focus time across all days, and your longest single session. This is motivating feedback: seeing “focused today: 75 min” makes progress concrete in a way that a vague sense of having studied does not.</p>
+      <p>Because the log uses your browser's local storage, it stays private and works offline. The trade-off is that it does not sync between devices: sessions logged on your laptop will not appear on your phone, and clearing browser data or using a private window removes them. Use the Clear history button if you want to start fresh.</p>
+
+      <h2>Making the most of your focus sessions</h2>
+      <ul>
+        <li><strong>Silence distractions before pressing start.</strong> Put your phone in another room or turn on do not disturb mode, and close unnecessary tabs.</li>
+        <li><strong>Do not finish early.</strong> If you complete the task before the timer rings, use the remaining minutes to plan the next step or review your work.</li>
+        <li><strong>Keep breaks screen-light.</strong> Walking, stretching and drinking water restore attention better than scrolling social media.</li>
+        <li><strong>Track your patterns.</strong> After a week, look at which time of day produces the most finished sessions and schedule demanding work then.</li>
+        <li><strong>Be generous with rest.</strong> If a session feels impossible to start, try a five minute commitment. Momentum usually takes over once the timer is running.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details class="faq-item" open>
+          <summary>What is the Pomodoro Technique?</summary>
+          <div class="faq-answer"><p>The Pomodoro Technique is a time management method developed by Francesco Cirillo in the late 1980s. You work in focused intervals of about 25 minutes, take a short 5 minute break, and after four intervals take a longer break of 15 to 30 minutes. The fixed rhythm makes starting easier and protects concentration.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Can I change the timer lengths?</summary>
+          <div class="faq-answer"><p>Yes. Open the timer settings below the timer to adjust the focus length, short break, long break and how many focus sessions come before a long break. Many people prefer 45 minute focus blocks with 10 minute breaks for deep work, while students may prefer 25 minute blocks.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Where are my study sessions saved?</summary>
+          <div class="faq-answer"><p>Completed focus sessions are saved in your browser's local storage on this device. Nothing is sent to a server. Clearing your browser's site data or using the Clear history button removes the log permanently, and the log does not sync between devices or browsers.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Why did my timer stop or run slowly in the background?</summary>
+          <div class="faq-answer"><p>Mobile browsers may pause JavaScript timers when a tab is hidden or the screen is off. This timer recalculates remaining time from the real clock, so it catches up when you return. For reliable alerts on a phone, keep the screen on or allow notifications and check the timer when you come back.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Does the timer work offline?</summary>
+          <div class="faq-answer"><p>Yes, once the page has loaded it needs no network connection. All scripts, styles and sounds are generated locally in your browser, and the sound alert uses the Web Audio API rather than a downloaded audio file.</p></div>
+        </details>
+      </div>
+
+      <div class="disclaimer">The study tracker stores data only in this browser. Clearing browser data or switching devices will start a fresh log. This tool is for personal productivity and does not provide medical or psychological advice.</div>
+    </article>
+
+    <section class="related" aria-label="Related tools">
+      <div class="related-head">
+        <h2>More tools you may like</h2>
+        <a href="index.html#tools">View all tools →</a>
+      </div>
+      <div class="related-grid">
+        <a class="related-card" href="word-counter.html"><span class="tool-icon" aria-hidden="true">🔤</span><div><strong>Word Counter</strong><small>Track writing length and time</small></div></a>
+        <a class="related-card" href="date-calc.html"><span class="tool-icon" aria-hidden="true">📅</span><div><strong>Date &amp; Age Calculator</strong><small>Plan deadlines and study days</small></div></a>
+        <a class="related-card" href="bmi-tdee.html"><span class="tool-icon" aria-hidden="true">⚖️</span><div><strong>BMI &amp; TDEE Calculator</strong><small>Daily calorie targets</small></div></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Toolnest home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
+            </span>
+            <span class="brand-name">Tool<span>nest</span></span>
+          </a>
+          <p>Free, fast, privacy-friendly browser tools for everyday math, money and planning. No account needed.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Popular tools</h3>
+          <ul>
+            <li><a href="word-counter.html">Word Counter</a></li>
+            <li><a href="compound-interest.html">Compound Interest</a></li>
+            <li><a href="mortgage.html">Mortgage Calculator</a></li>
+            <li><a href="percent-calc.html">Percentage Calculator</a></li>
+            <li><a href="bmi-tdee.html">BMI &amp; TDEE</a></li>
+            <li><a href="pomodoro.html">Pomodoro Timer</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="../index.html" lang="ko" hreflang="ko">한국어 도구</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Toolnest. All rights reserved.</span>
+        <span>Results are for general information only and are not legal, tax, medical or investment advice.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/common.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    var STORE_KEY = "toolnest:pomodoro";
+    var CIRCUMFERENCE = 2 * Math.PI * 96;
+    var DEFAULT_SETTINGS = { focus: 25, short: 5, long: 15, interval: 4, sound: true };
+    var MODE_LABEL = { focus: "Focus", short: "Short break", long: "Long break" };
+
+    var ringFg = document.getElementById("ringFg");
+    var timeDisplay = document.getElementById("timeDisplay");
+    var modeLabel = document.getElementById("modeLabel");
+    var startBtn = document.getElementById("startBtn");
+    var timerRing = document.getElementById("timerRing");
+    var taskInput = document.getElementById("taskInput");
+
+    var state = {
+      mode: "focus",
+      remaining: 25 * 60,
+      total: 25 * 60,
+      running: false,
+      endAt: 0,
+      cycle: 0,
+      tick: null,
+      settings: Object.assign({}, DEFAULT_SETTINGS),
+      sessions: []
+    };
+
+    function loadStore() {
+      try {
+        var raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return;
+        var data = JSON.parse(raw);
+        if (data && typeof data === "object") {
+          if (data.settings) {
+            Object.keys(DEFAULT_SETTINGS).forEach(function (k) {
+              if (data.settings[k] !== undefined) state.settings[k] = data.settings[k];
+            });
+          }
+          if (Array.isArray(data.sessions)) state.sessions = data.sessions.filter(function (s) { return s && s.ts && s.minutes; });
+        }
+      } catch (e) {}
+    }
+
+    function persist() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ settings: state.settings, sessions: state.sessions }));
+      } catch (e) {}
+    }
+
+    function applySettingsToInputs() {
+      document.getElementById("settingsFocus").value = state.settings.focus;
+      document.getElementById("settingsShort").value = state.settings.short;
+      document.getElementById("settingsLong").value = state.settings.long;
+      document.getElementById("settingsInterval").value = state.settings.interval;
+      document.getElementById("soundToggle").checked = !!state.settings.sound;
+    }
+
+    function readSettingsFromInputs() {
+      function clampInt(id, min, max, fallback) {
+        var v = Math.floor(TN.toNumber(document.getElementById(id).value));
+        if (!isFinite(v) || v < min) v = min;
+        if (v > max) v = max;
+        return v;
+      }
+      state.settings.focus = clampInt("settingsFocus", 1, 120, 25);
+      state.settings.short = clampInt("settingsShort", 1, 60, 5);
+      state.settings.long = clampInt("settingsLong", 1, 90, 15);
+      state.settings.interval = clampInt("settingsInterval", 2, 8, 4);
+      state.settings.sound = document.getElementById("soundToggle").checked;
+      persist();
+    }
+
+    function minutesForMode(mode) {
+      if (mode === "focus") return state.settings.focus;
+      if (mode === "short") return state.settings.short;
+      return state.settings.long;
+    }
+
+    function resetTimerForMode(mode, keepCycle) {
+      stopTick();
+      state.mode = mode;
+      state.total = minutesForMode(mode) * 60;
+      state.remaining = state.total;
+      state.running = false;
+      if (!keepCycle) { /* cycle is managed separately */ }
+      startBtn.textContent = "Start";
+      updateModeButtons();
+      renderTimer();
+      document.title = "Pomodoro Focus Timer & Study Tracker | Toolnest";
+    }
+
+    function stopTick() {
+      if (state.tick) {
+        clearInterval(state.tick);
+        state.tick = null;
+      }
+    }
+
+    function updateModeButtons() {
+      document.querySelectorAll("[data-mode]").forEach(function (b) {
+        var on = b.getAttribute("data-mode") === state.mode;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      timerRing.classList.toggle("break", state.mode !== "focus");
+      modeLabel.textContent = MODE_LABEL[state.mode];
+    }
+
+    function renderTimer() {
+      var m = Math.floor(state.remaining / 60);
+      var s = state.remaining % 60;
+      var text = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      timeDisplay.textContent = text;
+      var progress = state.total > 0 ? state.remaining / state.total : 0;
+      ringFg.style.strokeDasharray = CIRCUMFERENCE.toFixed(2);
+      ringFg.style.strokeDashoffset = (CIRCUMFERENCE * (1 - progress)).toFixed(2);
+      if (state.running) {
+        document.title = text + " " + MODE_LABEL[state.mode] + " | Toolnest";
+      }
+      renderCycleDots();
+    }
+
+    function renderCycleDots() {
+      var wrap = document.getElementById("cycleDots");
+      var html = "";
+      for (var i = 0; i < state.settings.interval; i++) {
+        html += '<i class="' + (i < state.cycle ? "done" : "") + '"></i>';
+      }
+      wrap.innerHTML = html;
+    }
+
+    function beep(times) {
+      if (!state.settings.sound) return;
+      try {
+        var AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!state.audioCtx) state.audioCtx = new AudioCtx();
+        var ctx = state.audioCtx;
+        if (ctx.state === "suspended") ctx.resume();
+        var count = times || 3;
+        for (var i = 0; i < count; i++) {
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = i === count - 1 ? 880 : 660;
+          gain.gain.setValueAtTime(0.0001, ctx.currentTime + i * 0.32);
+          gain.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + i * 0.32 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.32 + 0.26);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.32);
+          osc.stop(ctx.currentTime + i * 0.32 + 0.3);
+        }
+      } catch (e) {}
+    }
+
+    function notify(title, body) {
+      if (!("Notification" in window)) return;
+      if (Notification.permission === "granted") {
+        try {
+          new Notification(title, { body: body });
+        } catch (e) {}
+      }
+    }
+
+    function todayKey() {
+      return TN.todayISO();
+    }
+
+    function dateKeyOf(ts) {
+      var d = new Date(ts);
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+
+    function renderStats() {
+      var today = todayKey();
+      var todaySessions = state.sessions.filter(function (s) { return dateKeyOf(s.ts) === today; });
+      var todayMinutes = todaySessions.reduce(function (a, s) { return a + Number(s.minutes || 0); }, 0);
+      var totalMinutes = state.sessions.reduce(function (a, s) { return a + Number(s.minutes || 0); }, 0);
+      var longest = 0;
+      state.sessions.forEach(function (s) { if (Number(s.minutes) > longest) longest = Number(s.minutes); });
+
+      document.getElementById("todayFocus").textContent = TN.fmt(todayMinutes) + " min";
+      document.getElementById("todaySub").textContent = todaySessions.length + " focus session" + (todaySessions.length === 1 ? "" : "s") + " completed today";
+      document.getElementById("todaySessions").textContent = TN.fmt(todaySessions.length);
+      document.getElementById("totalFocus").textContent = TN.fmt(totalMinutes) + " min";
+      document.getElementById("totalSessions").textContent = TN.fmt(state.sessions.length);
+      document.getElementById("longestSession").textContent = longest > 0 ? TN.fmt(longest) + " min" : "-";
+
+      var list = document.getElementById("sessionList");
+      var empty = document.getElementById("emptyLog");
+      if (!state.sessions.length) {
+        list.innerHTML = "";
+        empty.hidden = false;
+        return;
+      }
+      empty.hidden = true;
+      var sorted = state.sessions.slice().sort(function (a, b) { return b.ts - a.ts; }).slice(0, 30);
+      var html = "";
+      sorted.forEach(function (s) {
+        var d = new Date(s.ts);
+        var hh = String(d.getHours()).padStart(2, "0");
+        var mm = String(d.getMinutes()).padStart(2, "0");
+        var dayLabel = dateKeyOf(s.ts) === today ? "Today" : (d.getMonth() + 1) + "/" + d.getDate();
+        html += "<li><span>✅ <strong>" + escapeHtml(s.task || "Focus session") + "</strong></span><small>" + dayLabel + " " + hh + ":" + mm + " - " + TN.fmt(s.minutes) + " min</small></li>";
+      });
+      list.innerHTML = html;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+
+    function completeSession() {
+      stopTick();
+      state.running = false;
+      startBtn.textContent = "Start";
+      beep(3);
+
+      if (state.mode === "focus") {
+        var minutes = state.settings.focus;
+        state.sessions.push({
+          ts: Date.now(),
+          task: taskInput.value.trim() || "Focus session",
+          minutes: minutes
+        });
+        persist();
+        state.cycle += 1;
+        renderStats();
+        var nextMode = state.cycle >= state.settings.interval ? "long" : "short";
+        if (nextMode === "long") state.cycle = 0;
+        notify("Focus session complete", "Great work! Time for a " + (nextMode === "long" ? "long" : "short") + " break.");
+        resetTimerForMode(nextMode);
+        TN.toast("Focus session complete. Time for a break.");
+      } else {
+        notify("Break is over", "Ready for another focus session?");
+        resetTimerForMode("focus");
+        TN.toast("Break finished. Ready to focus again.");
+      }
+      renderStats();
+    }
+
+    function tick() {
+      if (!state.running) return;
+      var remaining = Math.round((state.endAt - Date.now()) / 1000);
+      if (remaining <= 0) {
+        state.remaining = 0;
+        renderTimer();
+        completeSession();
+        return;
+      }
+      if (remaining !== state.remaining) {
+        state.remaining = remaining;
+        renderTimer();
+      }
+    }
+
+    function start() {
+      if (state.running) return;
+      if (state.remaining <= 0) state.remaining = state.total;
+      state.endAt = Date.now() + state.remaining * 1000;
+      state.running = true;
+      startBtn.textContent = "Pause";
+      stopTick();
+      state.tick = setInterval(tick, 250);
+      renderTimer();
+    }
+
+    function pause() {
+      if (!state.running) return;
+      state.remaining = Math.max(0, Math.round((state.endAt - Date.now()) / 1000));
+      state.running = false;
+      stopTick();
+      startBtn.textContent = "Start";
+      clearTitle();
+      renderTimer();
+    }
+
+    function clearTitle() {
+      document.title = "Pomodoro Focus Timer & Study Tracker | Toolnest";
+    }
+
+    startBtn.addEventListener("click", function () {
+      if (state.running) pause();
+      else start();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", function () {
+      resetTimerForMode(state.mode);
+    });
+
+    document.getElementById("skipBtn").addEventListener("click", function () {
+      stopTick();
+      state.running = false;
+      if (state.mode === "focus") {
+        var next = state.cycle + 1 >= state.settings.interval ? "long" : "short";
+        if (next === "long") state.cycle = 0;
+        else state.cycle += 1;
+        resetTimerForMode(next);
+        TN.toast("Skipped to " + MODE_LABEL[next].toLowerCase() + ".");
+      } else {
+        resetTimerForMode("focus");
+        TN.toast("Skipped break. Back to focus.");
+      }
+    });
+
+    document.querySelectorAll("[data-mode]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (state.running) {
+          TN.toast("Pause the timer before switching modes.");
+          return;
+        }
+        resetTimerForMode(btn.getAttribute("data-mode"));
+      });
+    });
+
+    ["settingsFocus", "settingsShort", "settingsLong", "settingsInterval"].forEach(function (id) {
+      document.getElementById(id).addEventListener("change", function () {
+        readSettingsFromInputs();
+        applySettingsToInputs();
+        if (!state.running) {
+          // keep current cycle but update duration of current mode
+          state.total = minutesForMode(state.mode) * 60;
+          state.remaining = state.total;
+          renderTimer();
+        }
+        renderCycleDots();
+        TN.toast("Timer settings saved.");
+      });
+    });
+
+    document.getElementById("soundToggle").addEventListener("change", function () {
+      readSettingsFromInputs();
+      if (state.settings.sound) {
+        beep(1);
+      }
+    });
+
+    document.getElementById("notificationBtn").addEventListener("click", function () {
+      if (!("Notification" in window)) {
+        TN.toast("This browser does not support notifications.");
+        return;
+      }
+      if (Notification.permission === "granted") {
+        TN.toast("Notifications are already enabled.");
+        return;
+      }
+      Notification.requestPermission().then(function (perm) {
+        if (perm === "granted") {
+          TN.toast("Notifications enabled.");
+          new Notification("Toolnest Pomodoro", { body: "You will be notified when a focus session ends." });
+        } else {
+          TN.toast("Notifications were not allowed. The sound alert still works.");
+        }
+      }).catch(function () {
+        TN.toast("Could not request notification permission.");
+      });
+    });
+
+    document.getElementById("clearHistoryBtn").addEventListener("click", function () {
+      if (!state.sessions.length) {
+        TN.toast("There is no history to clear.");
+        return;
+      }
+      if (window.confirm("Clear all saved focus sessions? This cannot be undone.")) {
+        state.sessions = [];
+        state.cycle = 0;
+        persist();
+        renderStats();
+        renderCycleDots();
+        TN.toast("Study history cleared.");
+      }
+    });
+
+    loadStore();
+    applySettingsToInputs();
+    resetTimerForMode("focus");
+    renderStats();
+  })();
+  </script>
+</body>
+</html>

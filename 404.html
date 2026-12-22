@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>페이지를 찾을 수 없습니다 | Toolnest</title>
+  <meta name="robots" content="noindex, follow">
+  <meta name="description" content="요청하신 페이지를 찾을 수 없습니다. Toolnest 홈으로 돌아가 무료 계산기와 도구를 이용해 보세요.">
+  <link rel="icon" type="image/svg+xml" href="/toolnest/assets/favicon.svg">
+  <link rel="stylesheet" href="/toolnest/assets/css/style.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("toolnest:theme");
+        if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <main class="container page" style="min-height:70vh;display:flex;align-items:center;justify-content:center;">
+    <div class="policy" style="text-align:center;max-width:560px;">
+      <div style="font-size:3.4rem;line-height:1;" aria-hidden="true">🧭</div>
+      <h1 style="margin-top:12px;">페이지를 찾을 수 없습니다</h1>
+      <p style="color:var(--muted);margin:10px 0 22px;">주소가 바뀌었거나 삭제된 페이지입니다. 아래 버튼으로 Toolnest 홈으로 돌아가 원하는 도구를 찾아보세요.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
+        <a class="btn btn-primary" href="/toolnest/index.html">한국어 홈으로</a>
+        <a class="btn btn-ghost" href="/toolnest/en/index.html" lang="en">English Home</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

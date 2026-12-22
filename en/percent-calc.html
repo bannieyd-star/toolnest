@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Percentage, Discount &amp; Margin Calculator | Toolnest</title>
+  <meta name="description" content="Six free percentage calculators in one page: percent of a number, what percent, percentage change, discount price, profit margin and markup, and sales tax.">
+  <link rel="canonical" href="https://bannieyd-star.github.io/toolnest/en/percent-calc.html">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#4f46e5">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Percentage, Discount &amp; Margin Calculator | Toolnest">
+  <meta property="og:description" content="Percent of, percent change, discount, margin, markup and sales tax calculators.">
+  <meta property="og:url" content="https://bannieyd-star.github.io/toolnest/en/percent-calc.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("toolnest:theme");
+        if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <!-- Google AdSense verification script slot: after approval, uncomment the tag below and replace ca-pub-XXXXXXXXXXXXXXXX with your publisher ID -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Percentage, Discount & Margin Calculator",
+    "url": "https://bannieyd-star.github.io/toolnest/en/percent-calc.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "en",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free percentage calculator with percent change, discount, margin, markup and sales tax tools"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I calculate percentage change?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Subtract the old value from the new value, divide by the old value, then multiply by 100. Going from 100 to 120 is a 20% increase, while going from 120 to 100 is a 16.7% decrease because the starting value is different." }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between margin and markup?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Margin is profit divided by selling price, while markup is profit divided by cost. If an item costs $60 and sells for $100, the profit is $40, the margin is 40% and the markup is 66.7%. Businesses often confuse the two when setting prices." }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I find the original price before a discount?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Divide the sale price by 1 minus the discount rate. For example, if the sale price is $70 and the discount was 30%, divide 70 by 0.7 to get the original price of $100." }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I add or remove sales tax?",
+        "acceptedAnswer": { "@type": "Answer", "text": "To add sales tax, multiply the price by 1 plus the tax rate. To remove tax from a tax-inclusive total, divide by 1 plus the tax rate. For instance, an 8% tax on $50 is $4, for a total of $54, and removing 8% from $54 gives back $50." }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does a 50% loss need a 100% gain to break even?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Percentages are always relative to the current base. Losing 50% of $100 leaves $50. Getting back to $100 requires gaining $50 on a $50 base, which is a 100% gain. This asymmetry is why avoiding large losses matters so much in investing." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Toolnest home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
+        </span>
+        <span class="brand-name">Tool<span>nest</span></span>
+      </a>
+      <nav class="site-nav" data-nav aria-label="Main menu">
+        <a href="index.html#tools">Tools</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <a class="lang-btn" href="../ko/percent.html" hreflang="ko" lang="ko" aria-label="한국어 퍼센트 계산기">한국어</a>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <nav class="breadcrumb" aria-label="breadcrumb">
+      <a href="index.html">Home</a>
+      <span aria-hidden="true">›</span>
+      <a href="index.html#tools">Tools</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">Percentage Calculator</span>
+    </nav>
+
+    <header class="page-head">
+      <span class="page-icon" aria-hidden="true">📊</span>
+      <div>
+        <h1>Percentage, Discount &amp; Margin Calculator</h1>
+        <p class="page-lead">Six everyday percent calculators on one page: percent of a number, what percent, percentage change, discount price, profit margin and markup, and sales tax.</p>
+      </div>
+    </header>
+
+    <section class="tool-shell" aria-label="Percentage calculators">
+      <div class="ad-slot" style="margin-bottom:18px;">
+        <div class="ad-slot-inner">
+          Advertisement
+          <span class="ad-slot-sub">AdSense slot placeholder</span>
+          <!-- AdSense Slot -->
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;">
+        <div class="tool-panel">
+          <div class="tool-panel-title">1. What is X% of Y?</div>
+          <div class="field-row">
+            <div class="field">
+              <label for="q1P">Percent X</label>
+              <div class="input-wrap">
+                <input type="text" id="q1P" inputmode="decimal" value="15" autocomplete="off">
+                <span class="unit">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="q1N">Number Y</label>
+              <input type="text" id="q1N" inputmode="decimal" value="500" autocomplete="off">
+            </div>
+          </div>
+          <div class="result-hero" aria-live="polite">
+            <div class="result-label">Result</div>
+            <div class="result-value" id="q1Out" style="font-size:1.7rem;">-</div>
+            <div class="result-sub" id="q1Sub">-</div>
+          </div>
+        </div>
+
+        <div class="tool-panel">
+          <div class="tool-panel-title">2. X is what percent of Y?</div>
+          <div class="field-row">
+            <div class="field">
+              <label for="q2Part">Part X</label>
+              <input type="text" id="q2Part" inputmode="decimal" value="25" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="q2Whole">Whole Y</label>
+              <input type="text" id="q2Whole" inputmode="decimal" value="200" autocomplete="off">
+            </div>
+          </div>
+          <div class="result-hero" aria-live="polite">
+            <div class="result-label">Percentage</div>
+            <div class="result-value" id="q2Out" style="font-size:1.7rem;">-</div>
+            <div class="result-sub" id="q2Sub">-</div>
+          </div>
+        </div>
+
+        <div class="tool-panel">
+          <div class="tool-panel-title">3. Percentage change</div>
+          <div class="field-row">
+            <div class="field">
+              <label for="q3From">From (old value)</label>
+              <input type="text" id="q3From" inputmode="decimal" value="100" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="q3To">To (new value)</label>
+              <input type="text" id="q3To" inputmode="decimal" value="120" autocomplete="off">
+            </div>
+          </div>
+          <div class="result-hero" aria-live="polite">
+            <div class="result-label">Change</div>
+            <div class="result-value" id="q3Out" style="font-size:1.7rem;">-</div>
+            <div class="result-sub" id="q3Sub">-</div>
+          </div>
+        </div>
+
+        <div class="tool-panel">
+          <div class="tool-panel-title">4. Discount price</div>
+          <div class="field-row">
+            <div class="field">
+              <label for="q4Price">Original price</label>
+              <div class="input-wrap">
+                <input type="text" id="q4Price" inputmode="decimal" value="80" autocomplete="off">
+                <span class="unit">$</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="q4Disc">Discount</label>
+              <div class="input-wrap">
+                <input type="text" id="q4Disc" inputmode="decimal" value="25" autocomplete="off">
+                <span class="unit">%</span>
+              </div>
+            </div>
+          </div>
+          <div class="result-hero" aria-live="polite">
+            <div class="result-label">Sale price</div>
+            <div class="result-value" id="q4Out" style="font-size:1.7rem;">-</div>
+            <div class="result-sub" id="q4Sub">-</div>
+          </div>
+        </div>
+
+        <div class="tool-panel">
+          <div class="tool-panel-title">5. Profit margin &amp; markup</div>
+          <div class="field-row">
+            <div class="field">
+              <label for="q5Cost">Cost</label>
+              <div class="input-wrap">
+                <input type="text" id="q5Cost" inputmode="decimal" value="60" autocomplete="off">
+                <span class="unit">$</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="q5Price">Selling price</label>
+              <div class="input-wrap">
+                <input type="text" id="q5Price" inputmode="decimal" value="100" autocomplete="off">
+                <span class="unit">$</span>
+              </div>
+            </div>
+          </div>
+          <div class="result-hero" aria-live="polite">
+            <div class="result-label">Profit margin</div>
+            <div class="result-value" id="q5Out" style="font-size:1.7rem;">-</div>
+            <div class="result-sub" id="q5Sub">-</div>
+          </div>
+        </div>
+
+        <div class="tool-panel">
+          <div class="tool-panel-title">6. Sales tax</div>
+          <div class="field-row">
+            <div class="field">
+              <label for="q6Amount">Price before tax</label>
+              <div class="input-wrap">
+                <input type="text" id="q6Amount" inputmode="decimal" value="50" autocomplete="off">
+                <span class="unit">$</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="q6Rate">Tax rate</label>
+              <div class="input-wrap">
+                <input type="text" id="q6Rate" inputmode="decimal" value="8" autocomplete="off">
+                <span class="unit">%</span>
+              </div>
+            </div>
+          </div>
+          <div class="result-hero" aria-live="polite">
+            <div class="result-label">Total with tax</div>
+            <div class="result-value" id="q6Out" style="font-size:1.7rem;">-</div>
+            <div class="result-sub" id="q6Sub">-</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ad-slot" style="margin-top:18px;">
+        <div class="ad-slot-inner">
+          Advertisement
+          <span class="ad-slot-sub">AdSense slot placeholder</span>
+          <!-- AdSense Slot -->
+        </div>
+      </div>
+    </section>
+
+    <article class="article">
+      <p class="article-lead">Percentages appear everywhere from store windows to pay stubs, and a small mistake with the base value can make a big difference. These six calculators cover the situations people search for most often, and every result updates as soon as you change a number.</p>
+
+      <h2>How to use the calculators</h2>
+      <ol class="steps">
+        <li><strong>Pick the right card.</strong> Choose percent of a number, what percent, percentage change, discount price, margin and markup, or sales tax depending on your question.</li>
+        <li><strong>Enter two values.</strong> Each card asks for exactly two inputs, such as the percent and the number, or the old value and new value.</li>
+        <li><strong>Read the result and the working.</strong> The large number shows the answer and the smaller line below shows the calculation in words.</li>
+        <li><strong>Compare scenarios.</strong> Change one value at a time to see how the result moves. For example, try a 20% and then a 30% discount on the same price.</li>
+        <li><strong>Use the margin card for pricing.</strong> Enter your cost and target selling price to see profit, margin as a share of price and markup as a share of cost.</li>
+      </ol>
+
+      <h2>The formulas behind each calculator</h2>
+      <div class="formula">
+        X% of Y = Y × X ÷ 100<br>
+        X is what percent of Y = X ÷ Y × 100<br>
+        Percentage change = (new − old) ÷ old × 100<br>
+        Sale price = original × (1 − discount ÷ 100)<br>
+        Profit margin = (price − cost) ÷ price × 100<br>
+        Markup = (price − cost) ÷ cost × 100<br>
+        Total with tax = price × (1 + tax rate ÷ 100)
+      </div>
+
+      <h3>Percent of a number</h3>
+      <p>To find 15% of 500, multiply 500 by 0.15 to get 75. This is the calculation behind tips, commissions, taxes, interest and exam scores. A quick mental shortcut is to find 10% first by moving the decimal point one place, then multiply or divide to reach the percent you need. Ten percent of 500 is 50, so 15% is 50 plus half of 50, or 75.</p>
+
+      <h3>What percent and percentage change</h3>
+      <p>“25 is what percent of 200” divides 25 by 200 and multiplies by 100 to get 12.5%. Percentage change compares an old value with a new value using the old value as the base. Going from 100 to 120 is a 20% increase. Going back from 120 to 100 is a 16.7% decrease, because the base is now 120. This asymmetry is why a 50% investment loss requires a 100% gain to recover.</p>
+
+      <h3>Discount, margin and markup</h3>
+      <p>A 25% discount on an $80 item saves $20, so the sale price is $60. If a seller buys an item for $60 and sells it for $100, the profit is $40. Margin measures that profit against the selling price, giving 40%, while markup measures it against the cost, giving 66.7%. Businesses that set prices by adding a 40% markup to cost end up with a 28.6% margin, not a 40% margin, which is a common source of pricing mistakes.</p>
+
+      <h3>Sales tax</h3>
+      <p>An 8% sales tax on a $50 purchase adds $4, for a total of $54. To work backwards from a tax-inclusive total, divide by 1.08 rather than subtracting 8%. Subtracting 8% from $54 gives $49.68, which is slightly too low. Dividing by 1.08 returns the exact pre-tax price of $50.</p>
+
+      <h2>Percentage points versus percent</h2>
+      <p>When the values are already percentages, be careful with wording. If an interest rate rises from 3% to 4%, that is a 1 percentage point increase, but a 33.3% increase in the rate itself. News reports and financial documents mix these up often. Use percentage points for the difference between two percentages and percent for the relative change.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details class="faq-item" open>
+          <summary>How do I calculate percentage change?</summary>
+          <div class="faq-answer"><p>Subtract the old value from the new value, divide by the old value, then multiply by 100. Going from 100 to 120 is a 20% increase, while going from 120 to 100 is a 16.7% decrease because the starting value is different.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>What is the difference between margin and markup?</summary>
+          <div class="faq-answer"><p>Margin is profit divided by selling price, while markup is profit divided by cost. If an item costs $60 and sells for $100, the profit is $40, the margin is 40% and the markup is 66.7%. Businesses often confuse the two when setting prices.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>How do I find the original price before a discount?</summary>
+          <div class="faq-answer"><p>Divide the sale price by 1 minus the discount rate. For example, if the sale price is $70 and the discount was 30%, divide 70 by 0.7 to get the original price of $100.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>How do I add or remove sales tax?</summary>
+          <div class="faq-answer"><p>To add sales tax, multiply the price by 1 plus the tax rate. To remove tax from a tax-inclusive total, divide by 1 plus the tax rate. For instance, an 8% tax on $50 is $4, for a total of $54, and removing 8% from $54 gives back $50.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Why does a 50% loss need a 100% gain to break even?</summary>
+          <div class="faq-answer"><p>Percentages are always relative to the current base. Losing 50% of $100 leaves $50. Getting back to $100 requires gaining $50 on a $50 base, which is a 100% gain. This asymmetry is why avoiding large losses matters so much in investing.</p></div>
+        </details>
+      </div>
+
+      <div class="disclaimer">These calculators apply standard arithmetic formulas for general information. Tax rules, fees and business pricing practices vary by location and situation, so confirm important numbers with a qualified adviser or official source.</div>
+    </article>
+
+    <section class="related" aria-label="Related tools">
+      <div class="related-head">
+        <h2>More tools you may like</h2>
+        <a href="index.html#tools">View all tools →</a>
+      </div>
+      <div class="related-grid">
+        <a class="related-card" href="compound-interest.html"><span class="tool-icon" aria-hidden="true">📈</span><div><strong>Compound Interest Calculator</strong><small>Growth and APY</small></div></a>
+        <a class="related-card" href="mortgage.html"><span class="tool-icon" aria-hidden="true">🏠</span><div><strong>Loan &amp; Mortgage Calculator</strong><small>Payments and interest</small></div></a>
+        <a class="related-card" href="../ko/percent.html"><span class="tool-icon" aria-hidden="true">📊</span><div><strong>퍼센트 계산기</strong><small>Korean percent tools</small></div></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Toolnest home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
+            </span>
+            <span class="brand-name">Tool<span>nest</span></span>
+          </a>
+          <p>Free, fast, privacy-friendly browser tools for everyday math, money and planning. No account needed.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Popular tools</h3>
+          <ul>
+            <li><a href="word-counter.html">Word Counter</a></li>
+            <li><a href="compound-interest.html">Compound Interest</a></li>
+            <li><a href="mortgage.html">Mortgage Calculator</a></li>
+            <li><a href="percent-calc.html">Percentage Calculator</a></li>
+            <li><a href="bmi-tdee.html">BMI &amp; TDEE</a></li>
+            <li><a href="pomodoro.html">Pomodoro Timer</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="../index.html" lang="ko" hreflang="ko">한국어 도구</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Toolnest. All rights reserved.</span>
+        <span>Results are for general information only and are not legal, tax, medical or investment advice.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/common.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    function val(id) { return TN.toNumber(document.getElementById(id).value); }
+    function num(n) {
+      var r = Math.round(n * 100) / 100;
+      return Number(r).toLocaleString("en-US", { maximumFractionDigits: 2 });
+    }
+    function money(n) { return "$" + TN.fmt(Math.round(n * 100) / 100, 2); }
+
+    function c1() {
+      var p = val("q1P"), n = val("q1N");
+      var out = n * p / 100;
+      document.getElementById("q1Out").textContent = num(out);
+      document.getElementById("q1Sub").textContent = num(p) + "% of " + TN.fmt(n) + " = " + num(out) + " (" + TN.fmt(n) + " × " + num(p) + " ÷ 100)";
+    }
+    function c2() {
+      var part = val("q2Part"), whole = val("q2Whole");
+      if (whole === 0) {
+        document.getElementById("q2Out").textContent = "undefined";
+        document.getElementById("q2Sub").textContent = "The whole cannot be 0.";
+        return;
+      }
+      var out = part / whole * 100;
+      document.getElementById("q2Out").textContent = num(out) + "%";
+      document.getElementById("q2Sub").textContent = TN.fmt(part) + " is " + num(out) + "% of " + TN.fmt(whole) + " (" + TN.fmt(part) + " ÷ " + TN.fmt(whole) + " × 100)";
+    }
+    function c3() {
+      var from = val("q3From"), to = val("q3To");
+      if (from === 0) {
+        document.getElementById("q3Out").textContent = "undefined";
+        document.getElementById("q3Sub").textContent = "The starting value cannot be 0.";
+        return;
+      }
+      var rate = (to - from) / from * 100;
+      var diff = to - from;
+      var word = rate > 0 ? "increase" : rate < 0 ? "decrease" : "no change";
+      document.getElementById("q3Out").textContent = (rate > 0 ? "+" : "") + num(rate) + "%";
+      document.getElementById("q3Sub").textContent = "A " + num(Math.abs(rate)) + "% " + word + " (difference " + (diff > 0 ? "+" : "") + TN.fmt(diff) + ", base " + TN.fmt(from) + ")";
+    }
+    function c4() {
+      var price = val("q4Price"), disc = val("q4Disc");
+      var sale = price * (1 - disc / 100);
+      var saved = price - sale;
+      document.getElementById("q4Out").textContent = money(sale);
+      document.getElementById("q4Sub").textContent = "You save " + money(saved) + " | " + money(price) + " × " + (100 - disc) + "%";
+    }
+    function c5() {
+      var cost = val("q5Cost"), price = val("q5Price");
+      if (price <= 0) {
+        document.getElementById("q5Out").textContent = "undefined";
+        document.getElementById("q5Sub").textContent = "Selling price must be greater than 0.";
+        return;
+      }
+      var profit = price - cost;
+      var margin = profit / price * 100;
+      var markup = cost !== 0 ? profit / cost * 100 : 0;
+      document.getElementById("q5Out").textContent = num(margin) + "%";
+      document.getElementById("q5Sub").textContent = "Profit " + money(profit) + " | Markup " + (cost !== 0 ? num(markup) + "%" : "n/a") + " (" + money(profit) + " ÷ " + money(cost) + " × 100)";
+    }
+    function c6() {
+      var amount = val("q6Amount"), rate = val("q6Rate");
+      var tax = amount * rate / 100;
+      var total = amount + tax;
+      document.getElementById("q6Out").textContent = money(total);
+      document.getElementById("q6Sub").textContent = "Tax " + money(tax) + " | " + money(amount) + " + " + num(rate) + "%";
+    }
+
+    var map = {
+      q1P: c1, q1N: c1,
+      q2Part: c2, q2Whole: c2,
+      q3From: c3, q3To: c3,
+      q4Price: c4, q4Disc: c4,
+      q5Cost: c5, q5Price: c5,
+      q6Amount: c6, q6Rate: c6
+    };
+    Object.keys(map).forEach(function (id) {
+      document.getElementById(id).addEventListener("input", map[id]);
+    });
+
+    c1(); c2(); c3(); c4(); c5(); c6();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 사이트맵 주소 (GitHub Pages 배포 도메인)
+Sitemap: https://bannieyd-star.github.io/toolnest/sitemap.xml
